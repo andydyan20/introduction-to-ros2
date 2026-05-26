@@ -1,0 +1,20 @@
+services:
+  ros2-webtop:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: env-ros2:latest
+    platform: linux/arm64/v8
+    container_name: introduction-to-ros
+    environment:
+      PUID: ${PUID:-501}
+      PGID: ${PGID:-20}
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+    ports:
+      - "${WEBTOP_PORT:-3000}:3000"
+      - "${SSH_PORT:-22002}:22"
+    volumes:
+      - ./workspace:/config/workspace
+    shm_size: "1gb"
+    stdin_open: true
+    tty: true

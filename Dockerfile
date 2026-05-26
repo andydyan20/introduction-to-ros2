@@ -2,6 +2,9 @@
 # https://docs.ros.org/en/foxy/Releases.html
 
 # Settings
+# ROS 2 Jazzy desktop packages are published for Ubuntu 24.04 Noble.
+# Do not use the moving ubuntu-xfce tag here; it currently tracks newer Ubuntu
+# releases where ros-jazzy-desktop is not available.
 ARG WEBTOP_IMAGE=ubuntu-xfce-version-d5ad760c
 ARG ROS_DISTRO=jazzy
 ARG DEFAULT_USERNAME=abc

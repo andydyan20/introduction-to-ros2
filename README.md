@@ -31,6 +31,46 @@ Linux/macOS:
 docker run --rm -it -e PUID=$(id -u) -e PGID=$(id -g) -p 22002:22 -p 3000:3000 -v "${PWD}/workspace:/config/workspace" env-ros2
 ```
 
+On macOS Apple Silicon, including M4, you can also use Docker Compose:
+
+```sh
+docker compose up -d --build
+```
+
+Then open:
+
+```text
+http://localhost:3000/
+```
+
+The Dockerfile pins `linuxserver/webtop:ubuntu-xfce-version-d5ad760c`, which is Ubuntu 24.04 Noble and includes a native `linux/arm64` build. This matters because ROS 2 Jazzy desktop packages are available for Noble, not for newer Ubuntu codenames such as Resolute.
+
+If the logs show this line after opening the browser:
+
+```text
+VNCServerST: Failed to set watch
+```
+
+Check the browser first. If `http://localhost:3000/` loads, the message is usually not fatal. If the page is blank or disconnected, restart the container:
+
+```sh
+docker compose restart
+```
+
+If the browser shows a JavaScript error such as:
+
+```text
+Cannot read properties of undefined (reading 'lastActiveAt')
+```
+
+the browser client has usually lost its KasmVNC session. First clear the site data for `localhost:3000`, or open the page in a private/incognito window. If Docker logs also show `Xvnc` segmentation faults, restart the container:
+
+```sh
+docker compose restart
+```
+
+Do not switch `WEBTOP_IMAGE` to the moving `ubuntu-xfce` tag while using `ROS_DISTRO=jazzy`; that tag currently uses Ubuntu Resolute, where `ros-jazzy-desktop` is not available.
+
 Windows (PowerShell):
 
 ```bat
